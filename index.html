@@ -278,6 +278,26 @@
             /* ~11px */
         }
 
+        /* CONTEOS POR PROCEDENCIA */
+        .conteos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .conteo-badge {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--border-color);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .conteos-impresion {
+            display: none;
+        }
+
         /* CONFIGURACIÓN DE IMPRESIÓN */
         @media print {
             body {
@@ -362,6 +382,16 @@
             .text-left-print {
                 text-align: left !important;
             }
+
+            .conteos-impresion {
+                display: block;
+                margin-top: 8px;
+                font-size: 9pt;
+                font-weight: 600;
+                text-align: center;
+                color: black;
+                break-inside: avoid;
+            }
         }
     </style>
 </head>
@@ -429,9 +459,11 @@
 
                 <div style="display: flex; gap: 10px; margin-top: 12px;">
                     <button id="btnAgregar" onclick="agregarFila()" style="flex: 1;">+ Agregar Paciente</button>
-                    <button id="btnCancelarEdit" class="btn-danger" onclick="cancelarEdicion()" style="display: none; padding: 0.625rem;" title="Cancelar Edición">
+                    <button id="btnCancelarEdit" class="btn-danger" onclick="cancelarEdicion()"
+                        style="display: none; padding: 0.625rem;" title="Cancelar Edición">
                         <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-top: 2px;">
-                            <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+                            <path
+                                d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
                         </svg>
                     </button>
                 </div>
@@ -441,9 +473,10 @@
         <!-- COLUMNA DERECHA (70%) -->
         <div class="right-panel">
             <div class="section-card" style="margin-bottom: 0;">
-                <h2 style="text-align: left; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+                <h2
+                    style="text-align: left; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
                     Registro Diario
-                    <span id="totalRegistros" style="font-size: 1rem; font-weight: 500; color: var(--text-muted); background: var(--border-color); padding: 4px 12px; border-radius: 999px;">Total: 0</span>
+                    <div class="conteos" id="conteosPantalla"></div>
                 </h2>
                 <!-- Acciones superior derecha -->
                 <div class="no-print"
@@ -462,10 +495,13 @@
                     </div>
                     <div style="display: flex; gap: 8px;">
                         <button class="btn-danger no-print" onclick="borrarTodos()"
-                            style="margin-top: 0; padding: 0.5rem 1.25rem; font-size: 0.875rem; width: auto; display: flex; align-items: center; gap: 8px;" title="Borrar todos los registros">
+                            style="margin-top: 0; padding: 0.5rem 1.25rem; font-size: 0.875rem; width: auto; display: flex; align-items: center; gap: 8px;"
+                            title="Borrar todos los registros">
                             <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
-                                <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                                <path
+                                    d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z" />
+                                <path fill-rule="evenodd"
+                                    d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z" />
                             </svg>
                             Borrar Registros
                         </button>
@@ -517,6 +553,7 @@
                     <tbody>
                     </tbody>
                 </table>
+                <div class="conteos-impresion" id="conteosImpresion"></div>
             </div>
         </div>
     </div>
@@ -525,33 +562,46 @@
         // 1. DATOS QUEMADOS (PARAMETRIZADOS)
         const TECNICOS = [
             "Carlos Interiano",
-            "Técnico 2",
-            "Técnico 3"
+            "Angie Corrales"
         ];
         const TURNOS = ["Turno A", "Turno B", "Turno C"];
-        const SALAS = [
-            "Emergencia",
-            "Pediatria",
-            "Lactantes",
-            "Neonatos",
-            "Ginecología",
-            "Cirugia de Hombres",
-            "Cirugia de Mujeres",
-            "Medicina de Hombres",
-            "Medicina de Mujeres",
-            "Ortopedia de Mujeres",
-            "Ortopedia de Hombres",
-            "Sala de Operaciones",
-            "Sala de Recuperación",
-            "Consulta Externa General",
-            "Consulta Externa de Privada",
-            "Consulta Externa de Ginecología",
-            "Consulta Externa de Medicina Interna",
-            "Consulta Externa de Cirugia General",
-            "Consulta Externa de Peditria",
-            "Consulta Externa de ORL",
-            "Consulta Externa de Otopedia"
-        ];
+        // Cada sala pertenece a una procedencia; de aquí salen el menú y los conteos
+        const SALAS_POR_PROCEDENCIA = {
+            "Emergencia": [
+                "Emergencia"
+            ],
+            "Hospitalización": [
+                "Pediatria",
+                "Lactantes",
+                "Neonatos",
+                "Ginecología",
+                "Cirugia de Hombres",
+                "Cirugia de Mujeres",
+                "Medicina de Hombres",
+                "Medicina de Mujeres",
+                "Ortopedia de Mujeres",
+                "Ortopedia de Hombres",
+                "Sala de Operaciones",
+                "Sala de Recuperación"
+            ],
+            "Consulta Externa": [
+                "Consulta Externa General",
+                "Consulta Externa de Privada",
+                "Consulta Externa de Ginecología",
+                "Consulta Externa de Medicina Interna",
+                "Consulta Externa de Cirugia General",
+                "Consulta Externa de Pediatria",
+                "Consulta Externa de ORL",
+                "Consulta Externa de Ortopedia"
+            ]
+        };
+        const SALAS = Object.values(SALAS_POR_PROCEDENCIA).flat();
+
+        // Nombres mal escritos en versiones anteriores que pueden seguir guardados
+        const SALAS_CORREGIDAS = {
+            "Consulta Externa de Otopedia": "Consulta Externa de Ortopedia",
+            "Consulta Externa de Peditria": "Consulta Externa de Pediatria"
+        };
 
         // 2. INICIALIZAR SELECTS
         window.onload = () => {
@@ -574,11 +624,21 @@
 
         // 3. LÓGICA DE AGREGADO
         let registros = JSON.parse(localStorage.getItem('registros')) || [];
+        registros.forEach(r => { r.sala = SALAS_CORREGIDAS[r.sala] || r.sala; });
         let editIndex = -1;
 
         function guardarRegistros() {
             localStorage.setItem('registros', JSON.stringify(registros));
-            document.getElementById('totalRegistros').innerText = `Total: ${registros.length}`;
+        }
+
+        function actualizarConteos() {
+            const textos = Object.entries(SALAS_POR_PROCEDENCIA).map(([procedencia, salas]) =>
+                `${procedencia}: ${registros.filter(r => salas.includes(r.sala)).length}`);
+            textos.push(`Total: ${registros.length}`);
+
+            document.getElementById('conteosPantalla').innerHTML =
+                textos.map(t => `<span class="conteo-badge">${t}</span>`).join('');
+            document.getElementById('conteosImpresion').innerText = textos.join(' | ');
         }
 
         function formatText(text) {
@@ -615,14 +675,14 @@
             } else {
                 registros.push(registro);
             }
-            
+
             guardarRegistros();
             renderizarTabla();
             resetForm();
         }
 
         function borrarFila(index) {
-            if(confirm('¿Desea borrar este registro?')) {
+            if (confirm('¿Desea borrar este registro?')) {
                 registros.splice(index, 1);
                 if (editIndex === index) {
                     cancelarEdicion();
@@ -636,7 +696,7 @@
 
         function borrarTodos() {
             if (registros.length === 0) return;
-            if(confirm('¿Está seguro de que desea borrar todos los registros? Esta acción no se puede deshacer.')) {
+            if (confirm('¿Está seguro de que desea borrar todos los registros? Esta acción no se puede deshacer.')) {
                 registros = [];
                 cancelarEdicion();
                 guardarRegistros();
@@ -650,7 +710,7 @@
             document.getElementById('pIdentidad').value = r.identidad || '';
             document.getElementById('pNombre').value = r.nombre || '';
             document.getElementById('pEstudio').value = r.estudio || '';
-            
+
             if (r.edad) {
                 const parts = r.edad.split(' ');
                 document.getElementById('pEdad').value = parts[0] || '';
@@ -659,21 +719,21 @@
                 document.getElementById('pEdad').value = '';
                 document.getElementById('pUnidadEdad').value = 'Años';
             }
-            
+
             document.getElementById('pMedico').value = r.medico || '';
             document.getElementById('tecnicoGral').value = r.tecnico || document.getElementById('tecnicoGral').options[0].value;
             document.getElementById('pObs').value = r.obs || '';
             document.getElementById('p17').value = r.p17 || '0';
             document.getElementById('p10').value = r.p10 || '0';
             document.getElementById('p8').value = r.p8 || '0';
-            
+
             editIndex = index;
             const btn = document.getElementById('btnAgregar');
             btn.innerText = 'Actualizar Paciente';
             btn.style.backgroundColor = 'var(--primary)';
             document.getElementById('btnCancelarEdit').style.display = 'block';
-            
-            window.scrollTo({top: 0, behavior: 'smooth'});
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function cancelarEdicion() {
@@ -688,10 +748,9 @@
         function renderizarTabla() {
             const tbody = document.querySelector('#tablaDatos tbody');
             tbody.innerHTML = "";
-            
-            // Actualizar total (por si acaso)
-            document.getElementById('totalRegistros').innerText = `Total: ${registros.length}`;
-            
+
+            actualizarConteos();
+
             registros.forEach((r, index) => {
                 const fila = `<tr>
                 <td class="no-print" style="white-space: nowrap; padding: 4px;">
